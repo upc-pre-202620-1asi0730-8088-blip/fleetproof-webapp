@@ -1,3 +1,4 @@
+import { localizeFinding, reportCopy } from './report-language.js';
 export const reportSources = ['Consulta Vehicular', 'SOAT', 'SBS Accidentes'];
 
 export function demoFindings(plate, date = new Date().toISOString().slice(0, 10)) {
@@ -8,7 +9,10 @@ export function demoFindings(plate, date = new Date().toISOString().slice(0, 10)
   ];
 }
 
-export function findingsForReport(report) {
-  const fallback = demoFindings(report.plate, report.requestedAt?.slice(0, 10) || undefined);
-  return reportSources.map((source, index) => report.findings.find(item => item.source === source) || fallback[index]);
+export function findingsForReport(report, locale='es-419') {
+  const copy=reportCopy(locale);
+  return reportSources.map(source => {
+    const finding=report.findings.find(item=>item.source===source);
+    return localizeFinding(finding || {source,dateChecked:'',result:copy.missing,summary:copy.missingSummary,simulated:true},locale);
+  });
 }
