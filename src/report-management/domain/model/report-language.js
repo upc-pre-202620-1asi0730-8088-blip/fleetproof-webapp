@@ -9,8 +9,16 @@ const translations = new Map([
  ['No se encontraron eventos en el historial de esta placa.','No events were found in this plate history.'],['Ficha vehicular','Vehicle record'],['Certificado SOAT','SOAT certificate'],['Historial SBS','SBS history'],
  ['Póliza 2026-0142. Vigencia hasta 31/12/2026.','Policy 2026-0142. Valid until 31/12/2026.']
 ]);
+const plateSummary = /^Placa ([A-Z0-9-]+)\.(?: Marca (.+), modelo (.+), año (\d{4})\.)?\s*$/;
+function translatePlateSummary(value) {
+  if (typeof value !== 'string') return value;
+  const match = value.match(plateSummary);
+  if (!match) return value;
+  const [, plate, make, model, year] = match;
+  return make ? `Plate ${plate}. Make ${make}, model ${model}, year ${year}.` : `Plate ${plate}.`;
+}
 export function localizeFinding(finding,locale='en-US') {
   if(locale.startsWith('es') || finding.simulated !== true) return {...finding};
-  const text=value=>translations.get(value) || (typeof value==='string' && /^Placa [A-Z0-9-]+\.$/.test(value) ? value.replace(/^Placa /,'Plate ') : value);
+  const text=value=>translations.get(value) || translatePlateSummary(value);
   return {...finding,source:text(finding.source),result:text(finding.result),summary:text(finding.summary),evidence:text(finding.evidence)};
 }
