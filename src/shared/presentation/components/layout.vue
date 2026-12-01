@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import LanguageSwitcher from './language-switcher.vue';
 import AuthenticationSection from '../../../user-management/presentation/components/authentication-section.vue';
 import { useRoute } from 'vue-router';
+import { trapNavigationFocus } from '../../infrastructure/mobile-focus.js';
 const route = useRoute();
 const { t } = useI18n();
 const expanded = ref(false);
@@ -35,11 +36,11 @@ function closeMenu() {
   <pv-toast />
   <aside v-if="!route.meta.public" class="workspace-sidebar" :class="{ expanded }">
     <router-link to="/app/dashboard" class="brand" @click="expanded = false"><img src="/fleetproof-logo.svg" alt="" /><span>FleetProof<small>BLIP</small></span></router-link>
-    <nav id="app-navigation" ref="navigation" class="primary-navigation" :aria-label="t('common.menu')">
+    <nav id="app-navigation" ref="navigation" class="primary-navigation" @keydown="expanded && trapNavigationFocus($event,navigation)" :aria-label="t('common.menu')">
       <router-link v-for="item in items" :key="item.key" :to="'/app/' + item.key" @click="expanded = false"><i :class="'pi ' + item.icon" aria-hidden="true"></i>{{ label(item) }}</router-link>
     </nav>
   </aside>
-  <button v-if="expanded && !route.meta.public" type="button" class="workspace-scrim" :aria-label="t('common.menu')" tabindex="-1" @click="closeMenu"></button>
+  <button v-if="expanded && !route.meta.public" type="button" class="workspace-scrim" :aria-label="t('common.cancel')" tabindex="-1" @click="closeMenu"></button>
   <header class="app-header">
     <button v-if="!route.meta.public" ref="menuButton" type="button" class="mobile-menu" :aria-label="t('common.menu')" :aria-expanded="expanded" aria-controls="app-navigation" @click="openMenu"><i class="pi pi-bars" aria-hidden="true"></i></button>
     <router-link to="/app/dashboard" class="brand"><img src="/fleetproof-logo.svg" alt="" /><span>FleetProof<small>BLIP</small></span></router-link>
