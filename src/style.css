@@ -208,3 +208,14 @@ p { line-height: 1.6; }
   .plan-grid { grid-template-columns: 1fr; }
   .plan-usage .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Narrow screens retain all data inside scrollable panels. */
+.report-grid > *, .dashboard-grid > *, .page-heading > *, .heading-actions { min-width: 0; }
+.form-grid :is(input,textarea), .filters select { max-width: 100%; }
+.finding :is(p,h3), .report-sidebar { overflow-wrap: anywhere; }
+.view-tabs button:focus-visible { outline-offset: -4px; }
+@media (max-width: 650px) {
+  .heading-actions > .p-button { flex: 1 1 auto; }
+  .dashboard-grid .p-datatable-table { min-width: 440px; }
+  .form-dialog .form-actions .p-button { flex: 1 1 auto; }
+}
