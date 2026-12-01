@@ -13,6 +13,9 @@ export function findingsForReport(report, locale='es-419') {
   const copy=reportCopy(locale);
   return reportSources.map(source => {
     const finding=report.findings.find(item=>item.source===source);
-    return localizeFinding(finding || {source,dateChecked:'',result:copy.missing,summary:copy.missingSummary,simulated:true},locale);
+    if (finding) return localizeFinding(finding, locale);
+    // Localize only the source name; a missing source is neither simulated nor real data.
+    const { source: name } = localizeFinding({ source, simulated: true }, locale);
+    return { source: name, dateChecked: '', result: copy.missing, summary: copy.missingSummary, simulated: false, missing: true };
   });
 }

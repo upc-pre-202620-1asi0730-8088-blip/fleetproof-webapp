@@ -45,7 +45,7 @@ async function download() {
       <article v-for="(finding, index) in findings" :key="index" class="finding">
         <div class="finding-heading"><h3>{{ finding.source }}</h3><time>{{ finding.dateChecked }}</time></div>
         <p>{{ finding.result }}</p><p class="secondary">{{ finding.summary }}</p>
-        <div class="finding-links"><template v-if="!finding.simulated"><a :href="finding.sourceUrl" target="_blank" rel="noopener noreferrer">{{ t('report.source') }} <i class="pi pi-external-link"></i></a><a :href="finding.evidence" target="_blank" rel="noopener noreferrer">{{ t('report.evidence') }} <i class="pi pi-external-link"></i></a></template><pv-button :label="t('report.createCase')" icon="pi pi-briefcase" text :disabled="saving" @click="createCase(finding)" /></div>
+        <div class="finding-links"><template v-if="!finding.simulated && !finding.missing"><a :href="finding.sourceUrl" target="_blank" rel="noopener noreferrer">{{ t('report.source') }} <i class="pi pi-external-link"></i></a><a :href="finding.evidence" target="_blank" rel="noopener noreferrer">{{ t('report.evidence') }} <i class="pi pi-external-link"></i></a></template><pv-button v-if="!finding.missing" :label="t('report.createCase')" icon="pi pi-briefcase" text :disabled="saving" @click="createCase(finding)" /></div>
       </article>
     </section>
     </section><aside class="report-sidebar"><h2>{{ t('report.status') }}</h2><pv-tag :value="report.status === 'published' ? t('workspaceUi.published') : t('status.' + report.status)" /><p>{{ report.requestedAt.slice(0,10) }}</p></aside></div>
