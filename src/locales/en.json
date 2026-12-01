@@ -1,11 +1,71 @@
 {
-  "paymentUi": {"annual":"Annual", "taypiDemo":"Taypi · Simulation", "notice":"No money is charged and no banking details are requested.", "showQr":"Show QR", "qrAlt":"Demo QR, not valid for payments", "confirm":"Confirm payment", "continue":"Continue to payment", "individual":"Individual report payment", "platePayment":"One query for plate {plate}. Each report is requested separately.", "subscription":"Fleet subscription", "plan":"Query plan", "weekly":"Weekly", "monthly":"Monthly", "planPayment":"{plan} plan for your fleet vehicles.", "activated":"Plan activated."},
-  "planUi": {"audience":"Customer type","personal":"Individual","business":"Business","choose":"Choose plan","usage":"Account usage","period":{"weekly":"per week","monthly":"per month","annual":"per year"},"summary":"{audience} · {plan} plan · {price}"},
-  "monitoringUi": {"pause":"Pause"},
-  "importUi": {"button":"Import CSV", "summary":"Accepted: {accepted}. Rejected: {rejected}."},
-  "comparisonUi": {"unchanged":"No changes"},
-  "profile": {"title":"My profile", "details":"Account details", "current":"Current password", "newPassword":"New password (optional, at least 8 characters)", "security":"Security", "passwordNotice":"Changing your password signs out all sessions for this account.", "delete":"Delete account", "deleteNotice":"Deletes your account and all vehicles, reports, fleets and evidence. Enter your current password to continue.", "confirm":"This action cannot be undone. Your account and all its data will be deleted. Confirm deletion?", "denied":"Check your current password. Check your account permissions.", "adminNotice":"The username etepepe is reserved. The demo administrator cannot be deleted."},
-  "workspaceUi": {"vehicles":"Vehicles", "download":"Download PDF", "sources":"Sources checked", "sourceVehicle":"Vehicle Registry", "sourceSoat":"SOAT", "sourceAccidents":"SBS Accidents", "quick":"Quick actions", "published":"Published", "publish":"Publish report", "reject":"Request correction", "compare":"Compare versions", "noVersion":"No previous version is available for comparison."},
+  "paymentUi": {
+    "annual": "Annual",
+    "taypiDemo": "Taypi · Simulation",
+    "notice": "No money is charged and no banking details are requested.",
+    "showQr": "Show QR",
+    "qrAlt": "Demo QR, not valid for payments",
+    "confirm": "Confirm payment",
+    "continue": "Continue to payment",
+    "individual": "Individual report payment",
+    "platePayment": "One query for plate {plate}. Each report is requested separately.",
+    "subscription": "Fleet subscription",
+    "plan": "Query plan",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "planPayment": "{plan} plan for your fleet vehicles.",
+    "activated": "Plan activated."
+  },
+  "planUi": {
+    "audience": "Customer type",
+    "personal": "Individual",
+    "business": "Business",
+    "choose": "Choose plan",
+    "usage": "Account usage",
+    "period": {
+      "weekly": "per week",
+      "monthly": "per month",
+      "annual": "per year"
+    },
+    "summary": "{audience} · {plan} plan · {price}"
+  },
+  "monitoringUi": {
+    "pause": "Pause"
+  },
+  "importUi": {
+    "button": "Import CSV",
+    "summary": "Accepted: {accepted}. Rejected: {rejected}."
+  },
+  "comparisonUi": {
+    "unchanged": "No changes"
+  },
+  "profile": {
+    "title": "My profile",
+    "details": "Account details",
+    "current": "Current password",
+    "newPassword": "New password (optional, at least 8 characters)",
+    "security": "Security",
+    "passwordNotice": "Changing your password signs out all sessions for this account.",
+    "delete": "Delete account",
+    "deleteNotice": "Deletes your account and all vehicles, reports, fleets and evidence. Enter your current password to continue.",
+    "confirm": "This action cannot be undone. Your account and all its data will be deleted. Confirm deletion?",
+    "denied": "Check your current password. Check your account permissions.",
+    "adminNotice": "The username etepepe is reserved. The demo administrator cannot be deleted."
+  },
+  "workspaceUi": {
+    "vehicles": "Vehicles",
+    "download": "Download PDF",
+    "sources": "Sources checked",
+    "sourceVehicle": "Vehicle Registry",
+    "sourceSoat": "SOAT",
+    "sourceAccidents": "SBS Accidents",
+    "quick": "Quick actions",
+    "published": "Published",
+    "publish": "Publish report",
+    "reject": "Request correction",
+    "compare": "Compare versions",
+    "noVersion": "No previous version is available for comparison."
+  },
   "auth": {
     "signIn": "Sign in",
     "signUp": "Create account",
@@ -23,7 +83,8 @@
     "cases": "Cases",
     "fleets": "Fleets",
     "monitoring": "Monitoring",
-    "subscriptions": "Subscriptions"
+    "subscriptions": "Subscriptions",
+    "catalog": "Vehicle catalog"
   },
   "common": {
     "search": "Search",
@@ -41,7 +102,8 @@
     "error": "Unable to save. Check your connection and try again.",
     "required": "Complete the required fields.",
     "language": "Language",
-    "menu": "Open navigation"
+    "menu": "Open navigation",
+    "skipToContent": "Skip to main content"
   },
   "risk": {
     "high": "Critical",
