@@ -1,3 +1,5 @@
+import { watch } from 'vue';
+import i18n from './i18n.js';
 import { createRouter, createWebHistory } from 'vue-router';
 import fleetRoutes from './vehicle-information/presentation/fleet-routes.js';
 import reportingRoutes from './report-management/presentation/reporting-routes.js';
@@ -10,6 +12,7 @@ const router = createRouter({
     { path: '/', redirect: '/app/dashboard' },
     { path: '/app/dashboard', component: () => import('./shared/presentation/views/dashboard.vue'), meta: { title: 'Dashboard' } },
     ...fleetRoutes, ...reportingRoutes, ...resolutionRoutes, ...iamRoutes,
+    { path: '/app/catalog', component: () => import('./vehicle-information/presentation/views/vehicle-catalog.vue'), meta: { title: 'Catalog' } },
     { path: '/app/fleets', redirect: '/app/vehicles?tab=fleets' },
     { path: '/app/profile', component: () => import('./user-management/presentation/views/profile.vue'), meta: { title: 'Perfil' } },
     { path: '/app/subscriptions', component: () => import('./subscription-management/presentation/views/subscription-list.vue'), meta: { title: 'Suscripciones' } },
@@ -19,5 +22,12 @@ const router = createRouter({
   ]
 });
 router.beforeEach(authenticationGuard);
-router.afterEach(to => { document.title = 'FleetProof | ' + to.meta.title; });
+const titleKeys = { Catalog: 'nav.catalog', Dashboard: 'nav.dashboard', Perfil: 'profile.title', Suscripciones: 'nav.subscriptions',
+  Alertas: 'nav.alerts', Flota: 'nav.vehicles', Reportes: 'nav.reports', Reporte: 'nav.reports',
+  Casos: 'nav.cases', Login: 'auth.signIn', Registro: 'auth.signUp', '404': 'notFound.title' };
+function updateTitle(to) {
+  document.title = 'FleetProof | ' + (titleKeys[to.meta.title] ? i18n.global.t(titleKeys[to.meta.title]) : to.meta.title);
+}
+router.afterEach(updateTitle);
+watch(i18n.global.locale, () => updateTitle(router.currentRoute.value));
 export default router;

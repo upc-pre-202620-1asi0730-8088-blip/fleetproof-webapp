@@ -8,14 +8,14 @@ import { useResolutionStore } from '../../../fleet-management/application/resolu
 import { ResolutionCase } from '../../../fleet-management/domain/model/case.entity.js';
 import { findingsForReport } from '../../domain/model/demo-sources.js';
 import { downloadReportPdf } from '../../infrastructure/report-pdf.js';
-const route = useRoute(); const router = useRouter(); const { t } = useI18n(); const toast = useToast();
+const route = useRoute(); const router = useRouter(); const { t, locale } = useI18n(); const toast = useToast();
 const store = useReportingStore(); const resolution = useResolutionStore();
 const report = computed(() => store.reports.find(item => String(item.id) === route.params.id));
-const findings = computed(() => report.value ? findingsForReport(report.value) : []);
+const findings = computed(() => report.value ? findingsForReport(report.value, locale.value) : []);
 const downloadable = computed(() => report.value?.status === 'published');
 const comparisonVisible = ref(false);
 const previous = computed(() => store.reports.filter(item => item.plate === report.value?.plate && item.id !== report.value?.id && item.requestedAt < report.value?.requestedAt).sort((a,b) => b.requestedAt.localeCompare(a.requestedAt))[0]);
-const differences = computed(() => previous.value ? findings.value.map((item, index) => ({source: item.source, before: findingsForReport(previous.value)[index].result, after: item.result})) : []);
+const differences = computed(() => previous.value ? findings.value.map((item, index) => ({source: item.source, before: findingsForReport(previous.value, locale.value)[index].result, after: item.result})) : []);
 const saving = ref(false);
 async function createCase(finding) {
   saving.value = true;
@@ -28,7 +28,7 @@ async function createCase(finding) {
 onMounted(store.fetchReports);
 async function download() {
   saving.value = true;
-  try { await downloadReportPdf(report.value); }
+  try { await downloadReportPdf(report.value, locale.value); }
   catch { toast.add({severity: 'error', summary: t('common.error'), life: 4000}); }
   finally { saving.value = false; }
 }
@@ -45,7 +45,7 @@ async function download() {
       <article v-for="(finding, index) in findings" :key="index" class="finding">
         <div class="finding-heading"><h3>{{ finding.source }}</h3><time>{{ finding.dateChecked }}</time></div>
         <p>{{ finding.result }}</p><p class="secondary">{{ finding.summary }}</p>
-        <div class="finding-links"><template v-if="!finding.simulated"><a :href="finding.sourceUrl" target="_blank" rel="noopener noreferrer">{{ t('report.source') }} <i class="pi pi-external-link"></i></a><a :href="finding.evidence" target="_blank" rel="noopener noreferrer">{{ t('report.evidence') }} <i class="pi pi-external-link"></i></a></template><pv-button :label="t('report.createCase')" icon="pi pi-briefcase" text :disabled="saving" @click="createCase(finding)" /></div>
+        <div class="finding-links"><template v-if="!finding.simulated && !finding.missing"><a :href="finding.sourceUrl" target="_blank" rel="noopener noreferrer">{{ t('report.source') }} <i class="pi pi-external-link"></i></a><a :href="finding.evidence" target="_blank" rel="noopener noreferrer">{{ t('report.evidence') }} <i class="pi pi-external-link"></i></a></template><pv-button v-if="!finding.missing" :label="t('report.createCase')" icon="pi pi-briefcase" text :disabled="saving" @click="createCase(finding)" /></div>
       </article>
     </section>
     </section><aside class="report-sidebar"><h2>{{ t('report.status') }}</h2><pv-tag :value="report.status === 'published' ? t('workspaceUi.published') : t('status.' + report.status)" /><p>{{ report.requestedAt.slice(0,10) }}</p></aside></div>
