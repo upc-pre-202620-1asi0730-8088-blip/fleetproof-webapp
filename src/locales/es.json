@@ -1,11 +1,71 @@
 {
-  "paymentUi": {"annual":"Anual", "taypiDemo":"Taypi · Simulación", "notice":"No se cobrará dinero ni se solicitan datos bancarios.", "showQr":"Mostrar QR", "qrAlt":"QR de demostración, no válido para pagos", "confirm":"Confirmar pago", "continue":"Continuar al pago", "individual":"Pago de reporte individual", "platePayment":"Una consulta para la placa {plate}. Cada reporte se solicita por separado.", "subscription":"Suscripción de flota", "plan":"Plan de consultas", "weekly":"Semanal", "monthly":"Mensual", "planPayment":"Plan {plan} para los vehículos de tu flota.", "activated":"Plan activado."},
-  "planUi": {"audience":"Tipo de cliente","personal":"Particular","business":"Empresa","choose":"Elegir plan","usage":"Consumo de la cuenta","period":{"weekly":"por semana","monthly":"por mes","annual":"por año"},"summary":"{audience} · Plan {plan} · {price}"},
-  "monitoringUi": {"pause":"Pausar"},
-  "importUi": {"button":"Importar CSV", "summary":"Aceptados: {accepted}. Rechazados: {rejected}."},
-  "comparisonUi": {"unchanged":"Sin cambios"},
-  "profile": {"title":"Mi perfil", "details":"Datos de acceso", "current":"Contraseña actual", "newPassword":"Nueva contraseña (opcional, mínimo 8 caracteres)", "security":"Seguridad", "passwordNotice":"Al cambiar la contraseña se cerrarán todas las sesiones de esta cuenta.", "delete":"Eliminar cuenta", "deleteNotice":"Elimina tu cuenta y todos tus vehículos, reportes, flotas y evidencias. Ingresa tu contraseña actual para continuar.", "confirm":"Esta acción es irreversible. Se eliminarán la cuenta y todos sus datos. ¿Confirmas la eliminación?", "denied":"Verifica tu contraseña actual. Revisa los permisos de tu cuenta.", "adminNotice":"La cuenta administradora no puede eliminarse."},
-  "workspaceUi": {"vehicles":"Vehículos", "download":"Descargar PDF", "sources":"Fuentes consultadas", "sourceVehicle":"Consulta Vehicular", "sourceSoat":"SOAT", "sourceAccidents":"SBS Accidentes", "quick":"Acciones rápidas", "published":"Publicado", "publish":"Publicar reporte", "reject":"Solicitar corrección", "compare":"Comparar versiones", "noVersion":"No existe una versión anterior para comparar."},
+  "paymentUi": {
+    "annual": "Anual",
+    "taypiDemo": "Taypi · Simulación",
+    "notice": "No se cobrará dinero ni se solicitan datos bancarios.",
+    "showQr": "Mostrar QR",
+    "qrAlt": "QR de demostración, no válido para pagos",
+    "confirm": "Confirmar pago",
+    "continue": "Continuar al pago",
+    "individual": "Pago de reporte individual",
+    "platePayment": "Una consulta para la placa {plate}. Cada reporte se solicita por separado.",
+    "subscription": "Suscripción de flota",
+    "plan": "Plan de consultas",
+    "weekly": "Semanal",
+    "monthly": "Mensual",
+    "planPayment": "Plan {plan} para los vehículos de tu flota.",
+    "activated": "Plan activado."
+  },
+  "planUi": {
+    "audience": "Tipo de cliente",
+    "personal": "Particular",
+    "business": "Empresa",
+    "choose": "Elegir plan",
+    "usage": "Consumo de la cuenta",
+    "period": {
+      "weekly": "por semana",
+      "monthly": "por mes",
+      "annual": "por año"
+    },
+    "summary": "{audience} · Plan {plan} · {price}"
+  },
+  "monitoringUi": {
+    "pause": "Pausar"
+  },
+  "importUi": {
+    "button": "Importar CSV",
+    "summary": "Aceptados: {accepted}. Rechazados: {rejected}."
+  },
+  "comparisonUi": {
+    "unchanged": "Sin cambios"
+  },
+  "profile": {
+    "title": "Mi perfil",
+    "details": "Datos de acceso",
+    "current": "Contraseña actual",
+    "newPassword": "Nueva contraseña (opcional, mínimo 8 caracteres)",
+    "security": "Seguridad",
+    "passwordNotice": "Al cambiar la contraseña se cerrarán todas las sesiones de esta cuenta.",
+    "delete": "Eliminar cuenta",
+    "deleteNotice": "Elimina tu cuenta y todos tus vehículos, reportes, flotas y evidencias. Ingresa tu contraseña actual para continuar.",
+    "confirm": "Esta acción es irreversible. Se eliminarán la cuenta y todos sus datos. ¿Confirmas la eliminación?",
+    "denied": "Verifica tu contraseña actual. Revisa los permisos de tu cuenta.",
+    "adminNotice": "La cuenta administradora no puede eliminarse."
+  },
+  "workspaceUi": {
+    "vehicles": "Vehículos",
+    "download": "Descargar PDF",
+    "sources": "Fuentes consultadas",
+    "sourceVehicle": "Consulta Vehicular",
+    "sourceSoat": "SOAT",
+    "sourceAccidents": "SBS Accidentes",
+    "quick": "Acciones rápidas",
+    "published": "Publicado",
+    "publish": "Publicar reporte",
+    "reject": "Solicitar corrección",
+    "compare": "Comparar versiones",
+    "noVersion": "No existe una versión anterior para comparar."
+  },
   "auth": {
     "signIn": "Iniciar sesión",
     "signUp": "Crear cuenta",
@@ -23,7 +83,8 @@
     "cases": "Casos",
     "fleets": "Flotas",
     "monitoring": "Monitoreo",
-    "subscriptions": "Suscripciones"
+    "subscriptions": "Suscripciones",
+    "catalog": "Catálogo de vehículos"
   },
   "common": {
     "search": "Buscar",
@@ -41,7 +102,8 @@
     "error": "No se pudo guardar. Revisa la conexión e inténtalo nuevamente.",
     "required": "Completa los campos obligatorios.",
     "language": "Idioma",
-    "menu": "Abrir navegación"
+    "menu": "Abrir navegación",
+    "skipToContent": "Saltar al contenido principal"
   },
   "risk": {
     "high": "Crítico",

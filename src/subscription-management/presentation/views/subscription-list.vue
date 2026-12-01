@@ -14,7 +14,7 @@ const audiences = Object.keys(planCatalog);
 const plans = computed(() => Object.entries(planCatalog[audience.value]).map(([plan, amount]) => ({plan, amount})));
 const active = computed(() => store.subscriptions.find(item =>
   item.service === 'fleet' && item.status === 'active' && item.paymentStatus === 'completed'));
-const money = amount => 'S/ ' + new Intl.NumberFormat(locale.value === 'es' ? 'es-PE' : 'en-US',
+const money = amount => 'S/ ' + new Intl.NumberFormat(locale.value.startsWith('es') ? 'es-PE' : 'en-US',
   { useGrouping: 'always' }).format(amount);
 function isCurrent(plan) { return active.value?.plan === plan && active.value?.audience === audience.value; }
 function openPayment(plan, amount) {

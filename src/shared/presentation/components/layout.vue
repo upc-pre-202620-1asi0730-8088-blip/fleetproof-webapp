@@ -12,7 +12,7 @@ const navigation = ref(null);
 watch(() => route.fullPath, () => { expanded.value = false; });
 const items = [
   { key: 'dashboard', icon: 'pi-chart-bar' }, { key: 'vehicles', icon: 'pi-car' },
-  { key: 'reports', icon: 'pi-file' },
+  { key: 'reports', icon: 'pi-file' }, { key: 'catalog', icon: 'pi-book' },
   { key: 'alerts', icon: 'pi-bell' }, { key: 'cases', icon: 'pi-briefcase' },
   { key: 'subscriptions', icon: 'pi-credit-card' }, { key: 'profile', icon: 'pi-user' }
 ];
@@ -31,7 +31,7 @@ function closeMenu() {
 </script>
 <template>
   <div class="app-shell" :class="{ 'app-shell-workspace': !route.meta.public }" @keydown.esc="closeMenu">
-  <a class="skip-link" href="#main">{{ t('common.view') }}</a>
+  <a class="skip-link" href="#main">{{ t('common.skipToContent') }}</a>
   <pv-toast />
   <aside v-if="!route.meta.public" class="workspace-sidebar" :class="{ expanded }">
     <router-link to="/app/dashboard" class="brand" @click="expanded = false"><img src="/fleetproof-logo.svg" alt="" /><span>FleetProof<small>BLIP</small></span></router-link>
