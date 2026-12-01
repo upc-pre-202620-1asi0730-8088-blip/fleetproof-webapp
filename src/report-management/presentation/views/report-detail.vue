@@ -8,14 +8,14 @@ import { useResolutionStore } from '../../../fleet-management/application/resolu
 import { ResolutionCase } from '../../../fleet-management/domain/model/case.entity.js';
 import { findingsForReport } from '../../domain/model/demo-sources.js';
 import { downloadReportPdf } from '../../infrastructure/report-pdf.js';
-const route = useRoute(); const router = useRouter(); const { t } = useI18n(); const toast = useToast();
+const route = useRoute(); const router = useRouter(); const { t, locale } = useI18n(); const toast = useToast();
 const store = useReportingStore(); const resolution = useResolutionStore();
 const report = computed(() => store.reports.find(item => String(item.id) === route.params.id));
-const findings = computed(() => report.value ? findingsForReport(report.value) : []);
+const findings = computed(() => report.value ? findingsForReport(report.value, locale.value) : []);
 const downloadable = computed(() => report.value?.status === 'published');
 const comparisonVisible = ref(false);
 const previous = computed(() => store.reports.filter(item => item.plate === report.value?.plate && item.id !== report.value?.id && item.requestedAt < report.value?.requestedAt).sort((a,b) => b.requestedAt.localeCompare(a.requestedAt))[0]);
-const differences = computed(() => previous.value ? findings.value.map((item, index) => ({source: item.source, before: findingsForReport(previous.value)[index].result, after: item.result})) : []);
+const differences = computed(() => previous.value ? findings.value.map((item, index) => ({source: item.source, before: findingsForReport(previous.value, locale.value)[index].result, after: item.result})) : []);
 const saving = ref(false);
 async function createCase(finding) {
   saving.value = true;
@@ -28,7 +28,7 @@ async function createCase(finding) {
 onMounted(store.fetchReports);
 async function download() {
   saving.value = true;
-  try { await downloadReportPdf(report.value); }
+  try { await downloadReportPdf(report.value, locale.value); }
   catch { toast.add({severity: 'error', summary: t('common.error'), life: 4000}); }
   finally { saving.value = false; }
 }
