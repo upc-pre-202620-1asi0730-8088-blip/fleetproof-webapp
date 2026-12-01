@@ -22,7 +22,7 @@ function close(){request++;busy.value=false;checks.value=[];}
 </script>
 <template>
 <pv-button icon="pi pi-history" :label="copy.title" outlined @click="open" />
-<pv-dialog v-model:visible="visible" modal :header="copy.title + ' · ' + (plate || '')" class="form-dialog" @hide="close">
+<pv-dialog v-model:visible="visible" modal :header="copy.title + ' · ' + (plate || '')" class="form-dialog history-dialog" @hide="close">
  <p v-if="busy" role="status">{{ copy.loading }}</p>
  <pv-message v-else-if="error" severity="error">{{ copy.error }} <pv-button :label="copy.retry" text @click="load" /></pv-message>
  <pv-data-table v-else :value="checks" data-key="id" paginator :rows="10"><template #empty>{{ copy.empty }}</template>
@@ -30,3 +30,7 @@ function close(){request++;busy.value=false;checks.value=[];}
  <pv-column :header="copy.result"><template #body="{data}">{{ copy[data.result] }}</template></pv-column></pv-data-table>
 </pv-dialog>
 </template>
+<style>
+.history-dialog .p-datatable-table { min-width: 0; width: 100%; }
+.history-dialog .p-datatable-thead > tr > th { white-space: normal; }
+</style>
