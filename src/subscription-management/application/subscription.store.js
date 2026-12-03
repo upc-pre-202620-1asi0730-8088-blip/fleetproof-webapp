@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import { useVehicleStore } from '../../vehicle-information/application/vehicle.store.js';
 import { shallowRef, ref } from 'vue';
 import { Subscription } from '../domain/model/subscription.entity.js';
 import { SubscriptionAssembler as Assembler } from '../infrastructure/subscription.assembler.js';
@@ -11,7 +12,8 @@ export const useSubscriptionStore = defineStore('subscriptions', () => {
         try { subscriptions.value = (await api.getAll()).data.map(Assembler.toEntityFromResource); }
         catch { error.value = 'errors.load'; }
     }
-    function isActive(service) { return subscriptions.value.some(s => (s.service === service || (service === 'monitoring' && s.service === 'fleet')) && s.status === 'active' && s.paymentStatus === 'completed'); }
+    function isActive(service) { return !error.value && subscriptions.value.some(s => (s.service === service || (service === 'monitoring' && s.service === 'fleet')) && s.status === 'active' && s.paymentStatus === 'completed' && new Date(s.expiresAt).getTime() > Date.now() && s.vehicleLimit > 0 && (s.audience !== 'business' || useVehicleStore().vehicles.length >= 5)); }
+    async function quote(plan, audience) { return (await api.quote(plan, audience)).data; }
     async function save(subscription) {
         const saved = Assembler.toEntityFromResource((await api.save(Assembler.toResourceFromEntity(subscription))).data);
         subscriptions.value = [...subscriptions.value.filter(s => s.id !== saved.id), saved]; return saved;
@@ -29,5 +31,5 @@ export const useSubscriptionStore = defineStore('subscriptions', () => {
         const current = subscriptions.value.find(item => item.service === 'fleet' && item.status !== 'cancelled');
         return save(new Subscription({id:current?.id, service:'fleet', plan, audience, status:'active', paymentStatus:'completed'}));
     }
-    return {subscriptions, error, fetchSubscriptions, isActive, request, simulatePayment, confirmPlanPayment};
+    return {quote, subscriptions, error, fetchSubscriptions, isActive, request, simulatePayment, confirmPlanPayment};
 });
