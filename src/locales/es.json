@@ -27,7 +27,9 @@
       "monthly": "por mes",
       "annual": "por año"
     },
-    "summary": "{audience} · Plan {plan} · {price}"
+    "summary": "{audience} · Plan {plan} · {price}",
+    "validUntil": "Vigente hasta",
+    "coverage": "Vehículos cubiertos"
   },
   "monitoringUi": {
     "pause": "Pausar"
@@ -84,7 +86,7 @@
     "fleets": "Flotas",
     "monitoring": "Monitoreo",
     "subscriptions": "Suscripciones",
-    "catalog": "Catálogo de vehículos"
+    "consultation": "Consulta vehicular"
   },
   "common": {
     "search": "Buscar",
@@ -116,7 +118,8 @@
     "reviewed": "Revisado",
     "open": "Abierto",
     "inProgress": "En resolución",
-    "resolved": "Resuelto"
+    "resolved": "Resuelto",
+    "processing": "Procesamiento"
   },
   "dashboard": {
     "recentReports": "Reportes recientes",
@@ -216,6 +219,52 @@
     "interval": "Intervalo (minutos)",
     "activate": "Activar monitoreo",
     "lastCheck": "Última revisión",
-    "nextCheck": "Próxima revisión"
+    "nextCheck": "Próxima revisión",
+    "coverageLimit": "Has alcanzado la cantidad de vehículos de tu suscripción."
+  },
+  "consultation": {
+    "title": "Consulta vehicular",
+    "intro": "Consulta una placa y guarda el vehículo en tu flota si deseas darle seguimiento.",
+    "plate": "Placa",
+    "payment": "Pago",
+    "processing": "Procesamiento",
+    "result": "Reporte",
+    "continue": "Continuar al pago",
+    "confirm": "Confirmar pago simulado",
+    "notice": "Pago y consulta simulados. No se realizará ningún cobro ni se consultan fuentes oficiales.",
+    "qr": "QR simulado, no válido para pagos",
+    "waiting": "Pago pendiente de confirmación",
+    "working": "Preparando el reporte de tu placa…",
+    "processingNotice": "El servidor registra el avance de esta consulta simulada.",
+    "ready": "Tu reporte está listo",
+    "resume": "Continuar consulta",
+    "new": "Nueva consulta",
+    "retry": "Reintentar",
+    "cancel": "Volver a la placa",
+    "add": "Agregar a Flota",
+    "added": "Vehículo guardado en tu flota",
+    "type": "Tipo de vehículo",
+    "site": "Sede o ubicación",
+    "owner": "Responsable",
+    "save": "Guardar vehículo",
+    "monitor": "Activar monitoreo de este vehículo",
+    "plan": "Para monitorear tu vehículo debes pagar una suscripción. El pago del reporte es independiente.",
+    "plans": "Ver planes",
+    "viewFleet": "Ver mi flota",
+    "preview": "Vista previa del PDF",
+    "unknown": "El registro en flota no acredita que la placa esté libre de riesgos; revisa los hallazgos del reporte.",
+    "payMonitor": "Proceder al pago para monitorear",
+    "activate": "Activar monitoreo",
+    "covered": "Tu suscripción vigente cubre el monitoreo de este vehículo.",
+    "monitored": "Vehículo agregado a Flota con monitoreo activo."
+  },
+  "businessUi": {
+    "discount": "15% de descuento empresarial",
+    "perVehicle": "por vehículo",
+    "minimum": "Disponible solo desde 5 vehículos registrados.",
+    "total": "Total por {count} vehículos: {amount}",
+    "registered": "Tienes {count} vehículos registrados.",
+    "register": "Registrar vehículos para acceder",
+    "personal": "Precio por vehículo. El plan semanal cuesta S/ 9.00."
   }
 }

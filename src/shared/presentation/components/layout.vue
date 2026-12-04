@@ -13,7 +13,7 @@ const navigation = ref(null);
 watch(() => route.fullPath, () => { expanded.value = false; });
 const items = [
   { key: 'dashboard', icon: 'pi-chart-bar' }, { key: 'vehicles', icon: 'pi-car' },
-  { key: 'reports', icon: 'pi-file' }, { key: 'catalog', icon: 'pi-book' },
+  { key: 'consultation', icon: 'pi-search' }, { key: 'reports', icon: 'pi-file' },
   { key: 'alerts', icon: 'pi-bell' }, { key: 'cases', icon: 'pi-briefcase' },
   { key: 'subscriptions', icon: 'pi-credit-card' }, { key: 'profile', icon: 'pi-user' }
 ];

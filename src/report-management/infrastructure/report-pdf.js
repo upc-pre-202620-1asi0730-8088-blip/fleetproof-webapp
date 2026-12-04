@@ -1,3 +1,4 @@
+import { fleetproofPdfLogo } from './fleetproof-pdf-logo.js';
 import { reportCopy } from '../domain/model/report-language.js';
 import { findingsForReport } from '../domain/model/demo-sources.js';
 
@@ -7,8 +8,10 @@ export async function createReportPdf(report, locale='en-US') {
   const doc = new jsPDF();
   doc.setFillColor('#08254A'); doc.rect(0, 0, 210, 46, 'F');
   doc.setTextColor('#FFFFFF'); doc.setFont('helvetica', 'bold'); doc.setFontSize(23);
-  doc.text('FleetProof', 18, 22);
-  doc.setFontSize(10); doc.text('BLIP | ' + copy.title, 18, 33);
+  doc.setFillColor('#FFFFFF'); doc.roundedRect(16, 6, 30, 34, 3, 3, 'F');
+  doc.addImage(fleetproofPdfLogo, 'PNG', 18, 7, 26, 32);
+  doc.text('FleetProof', 54, 22);
+  doc.setFontSize(10); doc.text('BLIP | ' + copy.title, 54, 33);
   doc.setTextColor('#0B2447'); doc.setFontSize(20); doc.text(report.plate, 18, 64);
   doc.setFontSize(10); doc.setFont('helvetica', 'normal');
   doc.text(`${copy.id}: ${report.id} | ${copy.date}: ${report.requestedAt?.slice(0, 10) || '-'}`, 18, 74);

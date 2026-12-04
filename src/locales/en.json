@@ -27,7 +27,9 @@
       "monthly": "per month",
       "annual": "per year"
     },
-    "summary": "{audience} · {plan} plan · {price}"
+    "summary": "{audience} · {plan} plan · {price}",
+    "validUntil": "Valid until",
+    "coverage": "Covered vehicles"
   },
   "monitoringUi": {
     "pause": "Pause"
@@ -84,7 +86,7 @@
     "fleets": "Fleets",
     "monitoring": "Monitoring",
     "subscriptions": "Subscriptions",
-    "catalog": "Vehicle catalog"
+    "consultation": "Vehicle lookup"
   },
   "common": {
     "search": "Search",
@@ -116,7 +118,8 @@
     "reviewed": "Reviewed",
     "open": "Open",
     "inProgress": "In progress",
-    "resolved": "Resolved"
+    "resolved": "Resolved",
+    "processing": "Processing"
   },
   "dashboard": {
     "recentReports": "Recent reports",
@@ -216,6 +219,52 @@
     "interval": "Interval (minutes)",
     "activate": "Activate monitoring",
     "lastCheck": "Last check",
-    "nextCheck": "Next check"
+    "nextCheck": "Next check",
+    "coverageLimit": "You have reached the vehicle capacity of your subscription."
+  },
+  "consultation": {
+    "title": "Vehicle lookup",
+    "intro": "Look up a plate and save the vehicle to your fleet if you want to monitor it.",
+    "plate": "Plate",
+    "payment": "Payment",
+    "processing": "Processing",
+    "result": "Report",
+    "continue": "Continue to payment",
+    "confirm": "Confirm simulated payment",
+    "notice": "Simulated payment and lookup. No money is charged and no official sources are queried.",
+    "qr": "Simulated QR, not valid for payment",
+    "waiting": "Awaiting payment confirmation",
+    "working": "Preparing your vehicle report…",
+    "processingNotice": "The server records this simulated lookup's progress.",
+    "ready": "Your report is ready",
+    "resume": "Continue lookup",
+    "new": "New lookup",
+    "retry": "Retry",
+    "cancel": "Back to plate",
+    "add": "Add to Fleet",
+    "added": "Vehicle saved to your fleet",
+    "type": "Vehicle type",
+    "site": "Site or location",
+    "owner": "Responsible person",
+    "save": "Save vehicle",
+    "monitor": "Enable monitoring for this vehicle",
+    "plan": "Monitoring requires a paid subscription. Report payment is separate.",
+    "plans": "View plans",
+    "viewFleet": "View my fleet",
+    "preview": "PDF preview",
+    "unknown": "Fleet registration does not certify a risk-free vehicle; review the report findings.",
+    "payMonitor": "Proceed to monitoring payment",
+    "activate": "Enable monitoring",
+    "covered": "Your active subscription covers monitoring for this vehicle.",
+    "monitored": "Vehicle added to Fleet with active monitoring."
+  },
+  "businessUi": {
+    "discount": "15% business discount",
+    "perVehicle": "per vehicle",
+    "minimum": "Available only with at least 5 registered vehicles.",
+    "total": "Total for {count} vehicles: {amount}",
+    "registered": "You have {count} registered vehicles.",
+    "register": "Register vehicles to qualify",
+    "personal": "Price per vehicle. The weekly plan costs S/ 9.00."
   }
 }

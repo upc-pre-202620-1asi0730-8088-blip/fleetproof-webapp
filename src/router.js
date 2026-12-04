@@ -12,7 +12,6 @@ const router = createRouter({
     { path: '/', redirect: '/app/dashboard' },
     { path: '/app/dashboard', component: () => import('./shared/presentation/views/dashboard.vue'), meta: { title: 'Dashboard' } },
     ...fleetRoutes, ...reportingRoutes, ...resolutionRoutes, ...iamRoutes,
-    { path: '/app/catalog', component: () => import('./vehicle-information/presentation/views/vehicle-catalog.vue'), meta: { title: 'Catalog' } },
     { path: '/app/fleets', redirect: '/app/vehicles?tab=fleets' },
     { path: '/app/profile', component: () => import('./user-management/presentation/views/profile.vue'), meta: { title: 'Perfil' } },
     { path: '/app/subscriptions', component: () => import('./subscription-management/presentation/views/subscription-list.vue'), meta: { title: 'Suscripciones' } },
@@ -22,7 +21,7 @@ const router = createRouter({
   ]
 });
 router.beforeEach(authenticationGuard);
-const titleKeys = { Catalog: 'nav.catalog', Dashboard: 'nav.dashboard', Perfil: 'profile.title', Suscripciones: 'nav.subscriptions',
+const titleKeys = { Consulta: 'consultation.title', Dashboard: 'nav.dashboard', Perfil: 'profile.title', Suscripciones: 'nav.subscriptions',
   Alertas: 'nav.alerts', Flota: 'nav.vehicles', Reportes: 'nav.reports', Reporte: 'nav.reports',
   Casos: 'nav.cases', Login: 'auth.signIn', Registro: 'auth.signUp', '404': 'notFound.title' };
 function updateTitle(to) {
