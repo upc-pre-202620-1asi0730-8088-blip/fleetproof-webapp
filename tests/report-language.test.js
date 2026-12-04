@@ -22,6 +22,6 @@ test('external source text is preserved verbatim rather than silently translated
 });
 test('PDF uses the chosen language and includes the demonstration notice',async()=>{
  const en=await createReportPdf(report,'en-US');const es=await createReportPdf(report,'es-419');
- assert.match(en.output(),/VEHICLE REPORT/);assert.match(en.output(),/Vehicle registered/);assert.match(en.output(),/Sample document/);assert.doesNotMatch(en.output(),/Vehiculo registrado/);
+ assert.match(en.output(),/\/Subtype \/Image/);assert.match(en.output(),/VEHICLE REPORT/);assert.match(en.output(),/Vehicle registered/);assert.match(en.output(),/Sample document/);assert.doesNotMatch(en.output(),/Vehiculo registrado/);
  assert.match(es.output(),/REPORTE VEHICULAR/);assert.match(es.output(),/Vehiculo registrado/);
 });

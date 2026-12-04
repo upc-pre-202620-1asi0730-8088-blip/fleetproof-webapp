@@ -26,7 +26,7 @@ const stats = computed(() => [
 onMounted(() => { fleet.fetchVehicles(); resolution.fetchCases(); monitoring.fetchMonitoring(); reporting.fetchReports(); });
 </script>
 <template>
-  <div class="page-heading"><div><h1>{{ t('dashboard.title') }}</h1><p>{{ t('dashboard.subtitle') }}</p></div><router-link class="p-button" to="/app/vehicles"><i class="pi pi-car"></i>{{ t('dashboard.goFleet') }}</router-link></div>
+  <div class="page-heading"><div><h1>{{ t('dashboard.title') }}</h1><p>{{ t('dashboard.subtitle') }}</p></div><router-link class="p-button" to="/app/consultation"><i class="pi pi-search"></i>{{ t('consultation.title') }}</router-link></div>
   <pv-message v-if="fleet.error || resolution.error" severity="error">{{ t(fleet.error || resolution.error) }} <pv-button :label="t('common.retry')" text @click="fleet.fetchVehicles(); resolution.fetchCases()" /></pv-message>
   <div class="metrics"><article v-for="stat in stats" :key="stat.label" class="metric"><span>{{ t('dashboard.' + stat.label) }}</span><strong>{{ stat.value }}</strong><i :class="'pi ' + stat.icon" aria-hidden="true"></i></article></div>
   <section class="data-panel" aria-labelledby="dashboard-reports-title">
