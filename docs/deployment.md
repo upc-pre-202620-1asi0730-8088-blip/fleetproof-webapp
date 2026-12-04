@@ -43,7 +43,6 @@ Configurar en las variables de build:
 
 - `VITE_FLEETPROOF_API_URL=https://fleetproof-mock-platform.onrender.com/api/v1`. Nunca localhost para el despliegue público; el build falla a propósito si la URL no es HTTPS pública.
 - `VITE_AUTH_MODE=mock`: autenticación ficticia mediante el adapter de la guía, incluso en el build publicado. El modo real requiere otro backend.
-- `VITE_PRIME_UI_LICENSE_KEY`: licencia personal válida. No usar la clave de ejemplo del profesor ni incluirla en Git.
 
 Cambiar variables requiere volver a compilar y desplegar. No comprar dominio ni activar upgrades. Usar el subdominio gratuito.
 
@@ -60,3 +59,5 @@ Cambiar variables requiere volver a compilar y desplegar. No comprar dominio ni 
 - [ ] Capturar URLs, commit, pruebas y fecha como evidencias reales, solo después del despliegue.
 
 Documentación oficial: https://render.com/docs/web-services, https://render.com/docs/free y https://docs.netlify.com/manage/routing/redirects/rewrites-proxies/.
+
+La interfaz usa PrimeVue 4.5.5, PrimeIcons 7 y el tema Aura con los colores de FleetProof. Estas dependencias se publican bajo licencia MIT y no requieren una clave de PrimeUI.
