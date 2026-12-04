@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
+import {SimulationQrApi} from '../../../shared/infrastructure/simulation-qr-api.js';
 import { ReportingApi } from '../../infrastructure/reporting-api.js';
 const route=useRoute(), router=useRouter(), {t}=useI18n(), api=new ReportingApi();
 const plate=ref(''), report=ref(null), stage=ref('plate'), progress=ref(0), qr=ref(''), busy=ref(false), error=ref('');
@@ -10,8 +11,12 @@ const stages=['plate','payment','processing','result'];
 const normalize=value=>{const p=value.toUpperCase().replace(/[\s-]/g,'');return p.length===6?p.slice(0,3)+'-'+p.slice(3):p;};
 async function showPayment(){
  stage.value='payment';
- const {default:QRCode}=await import('qrcode');
- qr.value=await QRCode.toDataURL(JSON.stringify({provider:'Taypi',mode:'simulation',payable:false,consultationId:report.value.id,plate:report.value.plate}),{width:240,margin:3});
+ qr.value='';
+ qr.value=await new SimulationQrApi().generate('consultation');
+}
+async function retryQr(){
+ if(busy.value)return;busy.value=true;error.value='';
+ try{await showPayment();}catch{error.value=t('common.error');}finally{busy.value=false;}
 }
 async function start(){
  if(busy.value)return;error.value='';plate.value=normalize(plate.value);
@@ -52,7 +57,7 @@ onMounted(()=>{if(route.query.id)void resume();});onUnmounted(()=>{disposed=true
   <ol class="consultation-steps" aria-label="Consulta"><li v-for="(step,index) in stages" :key="step" :aria-current="stage===step?'step':undefined" :class="{current:stage===step}"><span>{{index+1}}</span>{{t('consultation.'+step)}}</li></ol>
   <pv-message v-if="error" severity="error">{{error}}</pv-message>
   <form v-if="stage==='plate'" class="consultation-form" @submit.prevent="start"><label for="consultation-plate">{{t('vehicle.plate')}}</label><pv-input-text id="consultation-plate" v-model="plate" placeholder="ABC123" maxlength="7" required autocomplete="off"/><pv-button type="submit" icon="pi pi-qrcode" :label="t('consultation.continue')" :loading="busy"/></form>
-  <section v-else-if="stage==='payment'" class="consultation-payment"><h2>{{report.plate}}</h2><p>{{t('consultation.waiting')}}</p><img v-if="qr" :src="qr" :alt="t('consultation.qr')" width="240" height="240"/><p class="secondary">{{t('consultation.notice')}}</p><pv-button :label="t('consultation.confirm')" icon="pi pi-check" :loading="busy" :disabled="!qr" @click="confirm"/></section>
+  <section v-else-if="stage==='payment'" class="consultation-payment"><h2>{{report.plate}}</h2><p>{{t('consultation.waiting')}}</p><img v-if="qr" :src="qr" :alt="t('consultation.qr')" width="240" height="240"/><p class="secondary">{{t('consultation.notice')}}</p><pv-button v-if="error && !qr" :label="t('consultation.retry')" :loading="busy" @click="retryQr"/><pv-button :label="t('consultation.confirm')" icon="pi pi-check" :loading="busy" :disabled="!qr" @click="confirm"/></section>
   <section v-else-if="stage==='processing'" class="consultation-payment" role="status" aria-live="polite"><h2>{{report.plate}}</h2><p>{{t('consultation.working')}}</p><progress :value="progress" max="100" :aria-label="t('consultation.processing')"></progress><strong>{{progress}}%</strong><p class="secondary">{{t('consultation.processingNotice')}}</p><pv-button v-if="error" :label="t('consultation.retry')" @click="error='';poll()"/></section>
  </section>
 </template>
