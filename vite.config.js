@@ -5,7 +5,7 @@ export default defineConfig(({ mode }) => {
   if (process.env.NETLIFY === 'true') {
     const apiUrl = new URL(env.VITE_FLEETPROOF_API_URL || 'http://localhost');
     if (apiUrl.protocol !== 'https:' || ['localhost', '127.0.0.1', '[::1]'].includes(apiUrl.hostname)) {
-      throw new Error('Configure VITE_FLEETPROOF_API_URL with the public HTTPS mock API URL before deploying.');
+      throw new Error('Configure VITE_FLEETPROOF_API_URL with the public HTTPS API URL before deploying.');
     }
   }
   return { plugins: [vue()] };

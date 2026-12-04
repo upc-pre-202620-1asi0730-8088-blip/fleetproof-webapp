@@ -15,7 +15,7 @@ Aplicacion Vue / Vite, PrimeVue, Pinia e i18n con seis bounded contexts integrad
 
 Las funcionalidades se preparan en ramas `feature/sprint4/<descripcion>`. `develop` integra los módulos del equipo, las rutas y los componentes compartidos.
 
-Las versiones se integran en `main` mediante ramas `release/*` (Gitflow). Netlify debe publicar `main`, con `npm run build` y directorio `dist`. Configurar `VITE_FLEETPROOF_API_URL=https://fleetproof-platform.onrender.com/api/v1`, `VITE_AUTH_MODE=real` y la licencia mediante `VITE_PRIME_UI_LICENSE_KEY`, nunca en Git. En local, copiar `.env.example` a `.env.local` y completar los valores allí. Ver `docs/deployment.md`. Pagos, fuentes y notificaciones siguen siendo simulados; las cuentas y los recursos de la aplicación se persisten en PostgreSQL.
+Las versiones se integran en `main` mediante ramas `release/*` (Gitflow). Netlify debe publicar `main`, con `npm run build` y directorio `dist`. Configurar `VITE_FLEETPROOF_API_URL=https://fleetproof-platform.onrender.com/api/v1`, `VITE_AUTH_MODE=real` como variables de compilación. PrimeVue 4.5.5 y PrimeIcons 7 usan licencia MIT y no requieren clave de PrimeUI. En local, copiar `.env.example` a `.env.local` y completar los valores allí. Ver `docs/deployment.md`. Pagos, fuentes y notificaciones siguen siendo simulados; las cuentas y los recursos de la aplicación se persisten en PostgreSQL.
 
 ## Ejecución con el backend local
 
