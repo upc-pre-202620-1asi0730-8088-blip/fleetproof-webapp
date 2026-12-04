@@ -1,6 +1,7 @@
 <script setup>
 import {ref, watch} from 'vue';
 import {useI18n} from 'vue-i18n';
+import {SimulationQrApi} from '../../infrastructure/simulation-qr-api.js';
 const props = defineProps({visible:Boolean, busy:Boolean, title:String, description:String, error:String, subscriptionPlan:String, subscriptionAmount:Number});
 const emit = defineEmits(['update:visible', 'confirm']);
 const {t} = useI18n();
@@ -15,11 +16,7 @@ async function showQr() {
   const request = ++qrRequest;
   generating.value = true; qrError.value = '';
   try {
-    const {default: QRCode} = await import('qrcode');
-    const payload = props.subscriptionPlan
-      ? JSON.stringify({type:'FleetProof subscription demo', provider:'Taypi', plan:props.subscriptionPlan, amount:props.subscriptionAmount, currency:'PEN', payable:false})
-      : 'FLEETPROOF DEMO ONLY - NOT A PAYMENT CODE';
-    const data = await QRCode.toDataURL(payload, {width:240, margin:4});
+    const data = await new SimulationQrApi().generate(props.subscriptionPlan ? 'subscription' : 'consultation');
     if (request === qrRequest && props.visible) qr.value = data;
   } catch {if (request === qrRequest) qrError.value = t('common.error');}
   finally {if (request === qrRequest) generating.value = false;}
