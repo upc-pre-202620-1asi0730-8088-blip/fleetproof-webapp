@@ -12,7 +12,10 @@ export const useMonitoringStore=defineStore('vehicle-monitoring',()=>{
   async function fetchMonitoring(){error.value=''; try {const [m,a]=await Promise.all([api.monitorings.getAll(),api.alerts.getAll()]); monitorings.value=m.data.map(M.toEntityFromResource); alerts.value=a.data.map(A.toEntityFromResource);}catch{error.value='errors.load';}}
   function requireSubscription(){if(!useSubscriptionStore().isActive('monitoring')) throw new Error('contexts.subscriptionRequired');}
   async function register(vehicleId, intervalMinutes){
+    await useSubscriptionStore().fetchSubscriptions();
     requireSubscription();
+    const coverage = useSubscriptionStore().subscriptions.filter(s => new Date(s.expiresAt).getTime() > Date.now() && s.status === 'active' && s.paymentStatus === 'completed').reduce((limit,s) => Math.max(limit,s.vehicleLimit),0);
+    if(monitorings.value.filter(m=>m.status==='active').length >= coverage) throw new Error('contexts.coverageLimit');
     if(monitorings.value.some(m=>m.vehicleId===vehicleId && m.status==='active')) throw new Error('contexts.alreadyMonitored');
     const vehicle=useVehicles().vehicles.find(v=>v.id===vehicleId); if(!vehicle) throw new Error('errors.load');
     const entity=new VehicleMonitoring({vehicleId,intervalMinutes,snapshot:snapshot(vehicle),nextCheckAt:new Date(Date.now()+intervalMinutes*60000).toISOString()});
@@ -23,7 +26,7 @@ export const useMonitoringStore=defineStore('vehicle-monitoring',()=>{
     if(busy.value) return;
     busy.value=true; error.value='';
     try{
-      requireSubscription(); const vehicles=useVehicles(); await vehicles.fetchVehicles(); if(vehicles.error) throw new Error(vehicles.error);
+      await useSubscriptionStore().fetchSubscriptions(); requireSubscription(); const vehicles=useVehicles(); await vehicles.fetchVehicles(); if(vehicles.error) throw new Error(vehicles.error);
       for(const m of monitorings.value.filter(m=>m.status==='active' && (force || Date.parse(m.nextCheckAt)<=Date.now()))){
         const v=vehicles.vehicles.find(v=>v.id===m.vehicleId); if(!v) continue;
         const current=snapshot(v), previous=m.snapshot;
@@ -37,7 +40,7 @@ export const useMonitoringStore=defineStore('vehicle-monitoring',()=>{
   async function toggle(id) {
     const entry = monitorings.value.find(item => item.id === id);
     if (!entry) return;
-    if (entry.status !== 'active') requireSubscription();
+    if (entry.status !== 'active') { await useSubscriptionStore().fetchSubscriptions(); requireSubscription(); }
     const updated = new VehicleMonitoring({...M.toResourceFromEntity(entry), status:entry.status === 'active' ? 'inactive' : 'active'});
     await api.monitorings.update(id, M.toResourceFromEntity(updated));
     monitorings.value = monitorings.value.map(item => item.id === id ? updated : item);
